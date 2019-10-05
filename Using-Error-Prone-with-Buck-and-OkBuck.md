@@ -9,6 +9,14 @@ Error Prone on JDK 8 requires compiling with the custom [Error Prone javac compi
 ```
 This creates `tinyjavaxtools.jar` in the directory from which it is run.
 
-3. TODO
+3. Add the following to your `.buckconfig` to use the Error Prone javac:
+```
+[tools]
+  javac_jar = path/to/javac-9+181-r4173-1.jar
+```
+
+4. Add `-Xbootclasspath/p:tinyjavaxtools.jar` to your `.buckjavaargs` to place `tinyjavaxtools.jar` in the Buck bootclasspath.
+
+Once you complete these steps, Buck Java builds will compile with the Error Prone javac, and you are ready to enable Error Prone.
 
 
