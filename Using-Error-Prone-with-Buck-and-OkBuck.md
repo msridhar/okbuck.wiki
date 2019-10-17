@@ -35,6 +35,6 @@ compileJava {
     options.compilerArgs << '-Xplugin:ErrorProne -Xep:RemoveUnusedImports:ERROR'
 }
 ```
-With this configuration, Error Prone will run in the Buck build.  **TODO: Android**
+With this configuration, Error Prone will run in the Buck build.  To handle Android builds you can use `tasks.withType(JavaCompile)` rather than `compileJava`.  Alternately, for greater flexibility you can configure Error Prone compiler arguments inside your Buck configuration (e.g., in custom `DEFS`), though this won't be synced back to the Gradle build.
 
 At this point, OkBuck does not have integrated support for the [Gradle Error Prone plugin](https://github.com/tbroyer/gradle-errorprone-plugin), the best way to use Error Prone with Gradle.  The instructions above enable Error Prone with Buck builds, but Gradle builds on JDK 8 will break, since Error Prone javac is not being used.  To fix Gradle builds, you can add configuration [like this](https://github.com/tbroyer/gradle-errorprone-plugin/blob/50a0598e44cc08c9c6622e5d633b473329c037b9/src/main/kotlin/net/ltgt/gradle/errorprone/ErrorPronePlugin.kt#L81-L104) to fork Java builds and add the Error Prone javac to the boot classpath.
